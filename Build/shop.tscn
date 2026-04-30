@@ -1,0 +1,88 @@
+[gd_scene load_steps=12 format=3 uid="uid://va7a0anjws2i"]
+
+[ext_resource type="Texture2D" uid="uid://ogamwnqfboy5" path="res://oak_woods_v1.0/decorations/shop_anim.png" id="1_lpta5"]
+[ext_resource type="PackedScene" uid="uid://byhlkotw3cca4" path="res://Light/lantern.tscn" id="2_jxx1l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxx1l"]
+size = Vector2(128, 76.25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhfrg"]
+atlas = ExtResource("1_lpta5")
+region = Rect2(0, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndq8e"]
+atlas = ExtResource("1_lpta5")
+region = Rect2(118, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83exo"]
+atlas = ExtResource("1_lpta5")
+region = Rect2(236, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n27ny"]
+atlas = ExtResource("1_lpta5")
+region = Rect2(354, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r1qa"]
+atlas = ExtResource("1_lpta5")
+region = Rect2(472, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmvai"]
+atlas = ExtResource("1_lpta5")
+region = Rect2(590, 0, 118, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_khgxt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhfrg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndq8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83exo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n27ny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6r1qa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmvai")
+}],
+"loop": true,
+"name": &"default",
+"speed": 11.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jxx1l"]
+radius = 38.0
+
+[node name="Shop" type="StaticBody2D"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_jxx1l")
+
+[node name="Shop" type="Area2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shop"]
+scale = Vector2(1.1355932, 1)
+sprite_frames = SubResource("SpriteFrames_khgxt")
+autoplay = "default"
+frame_progress = 0.91833425
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shop"]
+visible = false
+position = Vector2(2, 30)
+shape = SubResource("CircleShape2D_jxx1l")
+
+[node name="Lantern" parent="Shop" instance=ExtResource("2_jxx1l")]
+position = Vector2(50, 32)
+
+[node name="Lantern2" parent="Shop" instance=ExtResource("2_jxx1l")]
+position = Vector2(-49, 35)

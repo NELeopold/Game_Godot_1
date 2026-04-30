@@ -1,0 +1,107 @@
+[gd_scene load_steps=11 format=3 uid="uid://cs2hwvdu5mmo2"]
+
+[ext_resource type="Script" uid="uid://cglvja6ag7ujy" path="res://canvas_layer.gd" id="1_v2lfg"]
+[ext_resource type="Texture2D" uid="uid://clnlyw7t7kgrn" path="res://assets/Sprite/Sprite-0003.png" id="2_37rai"]
+[ext_resource type="Texture2D" uid="uid://bo4yf4605x7ob" path="res://assets/Sprite/Sprite-0002.png" id="3_0qrqu"]
+[ext_resource type="Texture2D" uid="uid://c5nu8sv8u1hd6" path="res://assets/Sprite/Sprite-0001.png" id="3_mx0kw"]
+[ext_resource type="Texture2D" uid="uid://cs5fokd8racn6" path="res://assets/Sprite/endurance/energy_bar_empty.png" id="5_w4oxd"]
+[ext_resource type="Texture2D" uid="uid://djpjul54kmbg6" path="res://assets/Sprite/endurance/energy_bar_progress.png" id="6_fsbdh"]
+
+[sub_resource type="Animation" id="Animation_km5ld"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("day:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i2t4f"]
+resource_name = "day_tade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("day:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 0.3764706, 1, 0.6039216)]
+}
+
+[sub_resource type="Animation" id="Animation_8cye3"]
+resource_name = "day_tade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("day:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.3764706, 1, 0.6039216), Color(1, 0.3764706, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2orkt"]
+_data = {
+&"RESET": SubResource("Animation_km5ld"),
+&"day_tade_in": SubResource("Animation_i2t4f"),
+&"day_tade_out": SubResource("Animation_8cye3")
+}
+
+[node name="Stats" type="CanvasLayer"]
+script = ExtResource("1_v2lfg")
+
+[node name="health_bar" type="TextureProgressBar" parent="."]
+offset_left = 16.0
+offset_top = 43.0
+offset_right = 163.0
+offset_bottom = 75.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("2_37rai")
+texture_over = ExtResource("3_mx0kw")
+texture_progress = ExtResource("3_0qrqu")
+tint_over = Color(0.75940037, 0.31607783, 0.2880113, 1)
+tint_progress = Color(1, 0.00999999, 0.00999999, 1)
+
+[node name="day" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = 402.0
+offset_top = 215.0
+offset_right = 761.0
+offset_bottom = 339.0
+theme_override_font_sizes/font_size = 90
+text = "Day"
+
+[node name="Stamina" type="TextureProgressBar" parent="."]
+offset_left = 6.0
+offset_top = 85.0
+offset_right = 160.0
+offset_bottom = 103.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("5_w4oxd")
+texture_progress = ExtResource("6_fsbdh")
+tint_progress = Color(0.3911972, 0.1634618, 0.8542611, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2orkt")
+}
+
+[node name="health_regen" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[connection signal="timeout" from="health_regen" to="." method="_on_health_regen_timeout"]

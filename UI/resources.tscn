@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3 uid="uid://bkqugpjwnuvq2"]
+
+[ext_resource type="Script" uid="uid://dc85sq5yt6fga" path="res://UI/resources.gd" id="1_2rcpk"]
+[ext_resource type="Texture2D" uid="uid://d0lojiywlxnrm" path="res://assets/Sprite/Gold.png" id="1_jlt7p"]
+[ext_resource type="Texture2D" uid="uid://b26pvwswr8ggu" path="res://assets/Sprite/Food_Icon.png" id="2_2rcpk"]
+[ext_resource type="Texture2D" uid="uid://bjoie1rkevr7j" path="res://assets/Sprite/Wood_Icon.png" id="3_41qct"]
+[ext_resource type="Texture2D" uid="uid://dsyq0pexnpt6l" path="res://assets/Sprite/Rock_Icon.png" id="4_dcbu2"]
+
+[node name="Resources" type="CanvasLayer"]
+script = ExtResource("1_2rcpk")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -279.0
+offset_top = 23.0
+offset_right = 283.0
+offset_bottom = 85.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer"]
+layout_mode = 2
+
+[node name="GoldIcon" type="TextureRect" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_jlt7p")
+stretch_mode = 4
+
+[node name="GoldText" type="Label" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+
+[node name="FoodIcon" type="TextureRect" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_2rcpk")
+stretch_mode = 4
+
+[node name="Foodtext" type="Label" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+
+[node name="WoodIcon" type="TextureRect" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_41qct")
+stretch_mode = 4
+
+[node name="WoodText" type="Label" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+
+[node name="RockIcon" type="TextureRect" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_dcbu2")
+stretch_mode = 4
+
+[node name="RockText" type="Label" parent="Control/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"

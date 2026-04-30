@@ -1,0 +1,77 @@
+[gd_scene load_steps=11 format=3 uid="uid://iiehetcyp4qf"]
+
+[ext_resource type="Script" uid="uid://dr7at6w6a206g" path="res://Collectibalse/coin.gd" id="1_0tqc7"]
+[ext_resource type="Texture2D" uid="uid://b8q5pb78rwl0o" path="res://oak_woods_v1.0/MonedaD.png" id="1_8xbol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntlic"]
+size = Vector2(8, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tqc7"]
+atlas = ExtResource("1_8xbol")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cepth"]
+atlas = ExtResource("1_8xbol")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_616wy"]
+atlas = ExtResource("1_8xbol")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pl2e"]
+atlas = ExtResource("1_8xbol")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm00m"]
+atlas = ExtResource("1_8xbol")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7qlac"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tqc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cepth")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_616wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pl2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bm00m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ahj6t"]
+radius = 4.0
+
+[node name="Coin" type="CharacterBody2D"]
+collision_layer = 0
+script = ExtResource("1_0tqc7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_ntlic")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.625, 0.625)
+sprite_frames = SubResource("SpriteFrames_7qlac")
+autoplay = "default"
+frame_progress = 0.7665315
+
+[node name="Detector" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("CircleShape2D_ahj6t")
+
+[connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]

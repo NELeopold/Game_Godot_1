@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqmrtg8f3r8kg"]
+
+[ext_resource type="Script" uid="uid://cf7mgodvwl4p8" path="res://Mobs/enemy.gd" id="1_jf6cv"]
+[ext_resource type="PackedScene" uid="uid://dfhosxk4okk2k" path="res://DamegeBox/damage_box.tscn" id="7_gt383"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2srro"]
+radius = 13.0
+height = 38.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndr5p"]
+size = Vector2(24, 20)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_jf6cv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CapsuleShape2D_2srro")
+
+[node name="AttackDirection" type="Node2D" parent="."]
+visible = false
+
+[node name="AttackRange" type="Area2D" parent="AttackDirection"]
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackDirection/AttackRange"]
+position = Vector2(19, 0)
+shape = SubResource("RectangleShape2D_ndr5p")
+
+[node name="Damage_box" parent="AttackDirection" instance=ExtResource("7_gt383")]
+position = Vector2(-3, 0)
+
+[node name="HurtBox" parent="AttackDirection/Damage_box" index="0"]
+collision_layer = 32
+collision_mask = 64
+
+[node name="CollisionShape2D" parent="AttackDirection/Damage_box/HurtBox" index="0"]
+position = Vector2(3, 3)
+
+[node name="HitBox" parent="AttackDirection/Damage_box" index="1"]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" parent="AttackDirection/Damage_box/HitBox" index="0"]
+position = Vector2(25, 1)
+
+[node name="run" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="body_entered" from="AttackDirection/AttackRange" to="." method="_on_attack_range_body_entered"]
+[connection signal="area_entered" from="AttackDirection/Damage_box/HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="timeout" from="run" to="." method="_on_run_timeout"]
+
+[editable path="AttackDirection/Damage_box"]

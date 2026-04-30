@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://byhlkotw3cca4"]
+
+[ext_resource type="Texture2D" uid="uid://g48cvbacdn30" path="res://oak_woods_v1.0/decorations/circle.png" id="1_u4vbm"]
+[ext_resource type="Script" uid="uid://ch1mybl8n3hms" path="res://Light/lantern.gd" id="2_ju67t"]
+
+[node name="Lantern" type="PointLight2D"]
+position = Vector2(1.4305115e-06, -3)
+scale = Vector2(0.10625, 0.1)
+color = Color(1, 0.632, 0.07999998, 1)
+energy = 1.5
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.9607843)
+texture = ExtResource("1_u4vbm")
+script = ExtResource("2_ju67t")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

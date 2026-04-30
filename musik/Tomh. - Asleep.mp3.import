@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3basy47vc8o5"
+path="res://.godot/imported/Tomh. - Asleep.mp3-d2b3cdba927214288b6b9b7a77aaa575.mp3str"
+
+[deps]
+
+source_file="res://musik/Tomh. - Asleep.mp3"
+dest_files=["res://.godot/imported/Tomh. - Asleep.mp3-d2b3cdba927214288b6b9b7a77aaa575.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=5.0
+bpm=0.0
+beat_count=0
+bar_beats=4
